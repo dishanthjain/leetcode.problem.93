@@ -1,0 +1,46 @@
+Code:
+
+
+class Solution {
+public:
+    vector<string> restoreIpAddresses(string s) {
+        vector<string> ans;
+        string path;
+
+        function<void(int, int)> backtrack = [&](int index, int parts) {
+            if (parts == 4) {
+                if (index == s.size()) {
+                    ans.push_back(path.substr(0, path.size() - 1));
+                }
+                return;
+            }
+
+            for (int len = 1; len <= 3 && index + len <= s.size(); len++) {
+                string segment = s.substr(index, len);
+
+                if (len > 1 && segment[0] == '0') break;
+
+                int num = stoi(segment);
+
+                if (num > 255) break;
+
+                int oldSize = path.size();
+
+                path += segment + ".";
+
+                backtrack(index + len, parts + 1);
+
+                path.resize(oldSize);
+            }
+        };
+
+        backtrack(0, 0);
+
+        return ans;
+    }
+};
+
+
+Explanation:
+
+Backtracking tries different ways to split the string into four valid IP segments. Invalid segments are skipped, and valid combinations are stored in the result.
